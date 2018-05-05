@@ -1,1 +1,1 @@
-Welcome to the x-boot wiki!
+### [增删改查示例](https://github.com/Exrick/x-boot/wiki/CRUD)
