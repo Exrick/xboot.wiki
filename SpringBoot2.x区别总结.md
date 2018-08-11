@@ -1,4 +1,5 @@
-> 此处仅总结该项目中使用到的区别 详见官方文档 `原` 指Spring Boot版本<=1.5.10.Release `新` 指 Spring Boot版本>=2.0.0.Release
+> 此处仅总结该项目中使用到的区别 详见[官方变动文档](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.0-Migration-Guide) `原` 指Spring Boot版本<=1.5.10.Release `新` 指 Spring Boot版本>=2.0.0.Release
+
 ### JPA相关
 原：
 
@@ -36,3 +37,5 @@ void deleteById(ID var1);
     spring.servlet.multipart.maxFileSize
     spring.servlet.multipart.maxRequestSize
     ```
+
+### 更多详见[官方变动文档](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.0-Migration-Guide)
