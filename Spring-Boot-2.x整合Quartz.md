@@ -11,7 +11,7 @@
     ```yuml
     spring:
         quartz:
-            # 存储至数据库
+            # 任务信息存储至数据库
             job-store-type: jdbc
     ```
 - 初始化quartz数据库表，xboot.sql中已包含，其他数据库可以到[官网下载](http://www.quartz-scheduler.org/downloads/)，Spring Booot 2.x已集成最新v2.3版本，下载解压后路径在 `quartz-2.2.3-distribution\quartz-2.2.3\docs\dbTables`
