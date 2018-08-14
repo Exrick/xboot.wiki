@@ -1,3 +1,3 @@
-- [增删改查示例](https://github.com/Exrick/x-boot/wiki/CRUD)
+- [X-Boot增删改查示例](https://github.com/Exrick/x-boot/wiki/CRUD)
 - [Spring Boot 2.x区别总结](https://github.com/Exrick/x-boot/wiki/SpringBoot2.x%E5%8C%BA%E5%88%AB%E6%80%BB%E7%BB%93)
 - [Spring Boot 2.x整合Quartz](https://github.com/Exrick/x-boot/wiki/Spring-Boot-2.x%E6%95%B4%E5%90%88Quartz)
