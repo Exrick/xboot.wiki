@@ -20,9 +20,13 @@ void deleteById(ID var1);
 ```
 ### 配置文件相关
 - context-path
+
     原：
+
     ~~server.context-path~~
+
     新：
+
     ```properties
     server.servlet.context-path
     ```
@@ -32,6 +36,7 @@ void deleteById(ID var1);
     
     ~~security.*~~
     新：
+
     [见Security变动官方文档](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-Security-2.0)
 - 文件上传：
 
