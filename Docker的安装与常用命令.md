@@ -15,7 +15,7 @@
 ### 其他系统见官方文档或百度
 # 常用命令
 - 学会常用help命令或查看 [官方文档说明](https://docs.docker.com/reference/)
-```shell
+```bash
 $ docker --help
 
 Usage:	docker COMMAND
