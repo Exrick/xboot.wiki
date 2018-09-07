@@ -13,6 +13,10 @@
         - 不满足上述条件并且在此之前的windows版本可下载 [Docker Toolbox(下载地址)](https://docs.docker.com/toolbox/overview/#ready-to-get-started)
 > 不满足方式一的话建议就别在windows上玩，免得麻烦而且windows在上学习没啥用
 ### 其他系统见官方文档或百度
+### 基本启用
+- 启动docker `service docker start`
+- 重启 `service docker restart`
+- 关闭 `service docker stop`
 # 常用命令
 - 学会常用help命令或查看 [官方文档说明](https://docs.docker.com/reference/)
 ```bash
