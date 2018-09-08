@@ -7,7 +7,7 @@
 - [官方说明](https://docs.docker.com/docker-for-windows/install/)
 - 安装条件
     - 方式一：
-        - 截至2018年9月8日 官方要求：64位的Windows 10 Pro专业版，Enterprise企业版或Education教育版（1607周年更新，Build 14393或更高版本）[Docker for Windows Installer.exe下载地址](https://store.docker.com/editions/community/docker-ce-desktop-windows)
+        - 截至2018年9月8日 官方要求：64位的Windows 10 Pro专业版，Enterprise企业版或Education教育版（1607周年更新，Build 14393或更高版本）[Docker for Windows Installer.exe(下载地址)](https://store.docker.com/editions/community/docker-ce-desktop-windows)
         - 另外由于Windows版安装了Hyper-V 需开启硬件虚拟化[百度教程](https://jingyan.baidu.com/article/335530daa55d7e19cb41c3c2.html)
     - 方式二：
         - 不满足上述条件并且在此之前的windows版本可下载 [Docker Toolbox(下载地址)](https://docs.docker.com/toolbox/overview/#ready-to-get-started)
