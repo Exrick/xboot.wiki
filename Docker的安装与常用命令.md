@@ -11,8 +11,23 @@
         - 另外由于Windows版安装了Hyper-V 需开启硬件虚拟化[百度教程](https://jingyan.baidu.com/article/335530daa55d7e19cb41c3c2.html)
     - 方式二：
         - 不满足上述条件并且在此之前的windows版本可下载 [Docker Toolbox(下载地址)](https://docs.docker.com/toolbox/overview/#ready-to-get-started)
-> 不满足方式一的话建议就别在windows上玩，免得麻烦而且windows在上学习没啥用
-### 其他系统见官方文档或百度
+> 不满足方式一的话建议就别在windows上玩，免得麻烦而且windows在上学习没啥用，当然若果你执迷不悟那就升级系统吧：Win10家庭版升级至Win10专业版，控制面板-系统和安全-系统-更换产品密钥 "VK7JG-NPHTM-C97JM-9MPGT-3V66T"
+- 注意事项
+    - 安装Docker for Windows后会提示安装Hyper-V虚拟机，安装完成后需重启电脑才可使用
+    - 安装完成重启后自动启动docker成功后，右键右下角docker图标-settings进入设置如图
+
+    ![QQ截图20180908104946.png](https://i.loli.net/2018/09/08/5b93390179693.png)
+
+    - 选择共享盘符，勾选后需输入你电脑PC用户开机登录密码
+
+    ![QQ截图20180908105005.png](https://i.loli.net/2018/09/08/5b9339015ee69.png)
+
+    - 若偶尔docker for windows启动失败，属抽风正常现象，请重新启动docker或重启电脑，仍无法启动请考虑尝试重置Docker（谨慎！将清空已安装好的所有镜像）
+
+    ![QQ截图20180908105023.png](https://i.loli.net/2018/09/08/5b9339015364f.png)
+
+    - Toolbox版本安装后启动需下载镜像，请保持网络通畅，等待下载完毕后将启动成功
+### mac系统安装见官方文档或百度
 ### 基本启用
 - 启动docker `service docker start`
 - 重启 `service docker restart`
