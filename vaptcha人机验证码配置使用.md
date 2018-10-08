@@ -2,7 +2,7 @@
 - 创建验证 本地开发测试域名填`localhost`即可，域名不匹配控制台会报错`domain不匹配`
 
     ![QQ截图20180826212252.png](https://i.loli.net/2018/08/26/5b82a9b8ea17a.png)
-- 将vid和key填入后端配置文件相应处，后端验证逻辑见`RelateController`
+- 将vid和key填入 系统配置 相应处，后端验证逻辑见`RelateController`
 - 前端使用
 ```html
 <div id="vaptchaContainer"></div>
