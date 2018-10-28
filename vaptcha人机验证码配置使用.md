@@ -22,3 +22,4 @@ vaptcha({
     });
 });
 ```
+> 现vid已移至/api/index.js中统一配置
