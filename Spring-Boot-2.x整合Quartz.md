@@ -21,21 +21,21 @@
         quartz:
             #相关属性配置
             properties:
-            org:
-                quartz:
-                scheduler:
-                    instanceName: clusteredScheduler
-                    instanceId: AUTO
-                jobStore:
-                    class: org.quartz.impl.jdbcjobstore.JobStoreTX
-                    driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
-                    tablePrefix: QRTZ_
-                    isClustered: true
-                    clusterCheckinInterval: 10000
-                    useProperties: false
-                threadPool:
-                    class: org.quartz.simpl.SimpleThreadPool
-                    threadCount: 10
-                    threadPriority: 5
-                    threadsInheritContextClassLoaderOfInitializingThread: true
+                org:
+                    quartz:
+                        scheduler:
+                        instanceName: clusteredScheduler
+                        instanceId: AUTO
+                    jobStore:
+                        class: org.quartz.impl.jdbcjobstore.JobStoreTX
+                        driverDelegateClass: org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+                        tablePrefix: QRTZ_
+                        isClustered: true
+                        clusterCheckinInterval: 10000
+                        useProperties: false
+                    threadPool:
+                        class: org.quartz.simpl.SimpleThreadPool
+                        threadCount: 10
+                        threadPriority: 5
+                        threadsInheritContextClassLoaderOfInitializingThread: true
     ```
