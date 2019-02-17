@@ -51,9 +51,9 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByUsername(String username) {
         
-        List<User> list=userDao.findByUsernameAndStatus(username, CommonConstant.USER_STATUS_NORMAL);
+        List<User> list = userDao.findByUsernameAndStatus(username, CommonConstant.USER_STATUS_NORMAL);
         if(list!=null&&list.size()>0){
-            User user = list.get(0);
+            return list.get(0);
         }
         return null;
     }
