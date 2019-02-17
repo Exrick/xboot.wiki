@@ -27,7 +27,7 @@
 
     ![QQ截图20180826180609.png](https://i.loli.net/2018/08/26/5b827ba366252.png)
 
-- 到此一个实体类的基本增删改接口就已经完成了，打开在线接口文档即可进行测试 http://localhost:8888/swagger-ui.html
+- 到此一个实体类的基本增删改接口就已经完成了，打开在线接口文档即可进行测试（可以在配置文件配置这些接口无需登录访问，否则需要登录使用其他请求工具如Postman带上token测试） http://localhost:8888/swagger-ui.html
 
     ![QQ截图20180826180920.png](https://i.loli.net/2018/08/26/5b827cd30aa26.png)
 
