@@ -38,6 +38,8 @@ public class MyListener implements ExecutionListener {
         String tableId = (String) delegateExecution.getVariable("tableId");
         log.info(tableId);
         LeaveService leaveService = SpringContextUtil.getBean(LeaveService.class);
+        Leave leave = leaveService.get(tableId);
+        ... ...
     }
 }
 ```
