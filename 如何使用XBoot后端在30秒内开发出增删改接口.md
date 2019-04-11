@@ -1,5 +1,5 @@
 > 本文标题大多为宣传噱头，前提为可以启动项目，数据库连接正常，未计算其他时间，请勿计较
-#### 使用代码生成器开发增删改共需要两步
+#### 使用后端代码生成器共需要两步（默认JPA代码生成）
 > 使用代码生成器可不运行项目，这里为启动项目后生成代码的演示
 - 第一步：输入实体类名生成代码
     - 在 `cn.exrick.xboot.generator.XbootGenerator` 中输入你的实体类名后运行主函数即可，当然可修改其他配置信息（若各文件已存在，不会覆盖生成）
@@ -33,7 +33,7 @@
 
 #### [具体X-Boot增删改文档示例](https://github.com/Exrick/x-boot/wiki/CRUD)
 
-#### @Column注解补充说明
+##### @Column注解补充说明
 
 ```
 unique属性表示该字段是否为唯一标识，默认为false。如果表中有一个字段需要唯一标识，则既可以使用该标记，也可以使用@Table标记中的@UniqueConstraint。
@@ -52,3 +52,5 @@ length属性表示字段的长度，当字段的类型为varchar时，该属性�
 
 precision属性和scale属性表示精度，当字段类型为double时，precision表示数值的总长度，scale表示小数点所占的位数。
 ```
+## 新增Mybatis-Plus后端代码生成器
+- 找到 `cn.exrick.xboot.generator.XbootMPGenerator`工具类，使用步骤同上，可自动生成相应mapper.xml空白文件至`resources/mapper`中
