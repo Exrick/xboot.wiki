@@ -59,4 +59,4 @@ precision属性和scale属性表示精度，当字段类型为double时，precis
 
 - 可生成接口预览
 
-<img src="https://i.loli.net/2019/04/11/5caf5c87bd0c1.png" width="600px" />
+<img src="https://i.loli.net/2019/04/11/5caf5c87bd0c1.png" />
