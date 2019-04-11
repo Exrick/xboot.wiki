@@ -25,6 +25,7 @@ public interface UserService extends XbootBaseService<User,String> {
     * @return
     */
     User findByUsername(String username);      
+
     /**
     * 多条件分页获取用户
     * @param user
@@ -70,8 +71,8 @@ public class UserServiceImpl implements UserService {
                 Path<String> mobileField = root.get("mobile");
                 Path<String> emailField = root.get("email");
                 Path<Integer> sexField=root.get("sex");
-                Path<Integer> typeField=root.get("type");
-                Path<Integer> statusField=root.get("status");
+                Path<String> departmentIdField = root.get("departmentId");
+                Path<Date> createTimeField = root.get("createTime");
 
                 List<Predicate> list = new ArrayList<Predicate>();
 
@@ -79,25 +80,25 @@ public class UserServiceImpl implements UserService {
                 if(StrUtil.isNotBlank(user.getUsername())){
                     list.add(cb.like(usernameField,'%'+user.getUsername()+'%'));
                 }
-                if(StrUtil.isNotBlank(user.getMobile())){
-                    list.add(cb.like(mobileField,'%'+user.getMobile()+'%'));
-                }
-                if(StrUtil.isNotBlank(user.getEmail())){
-                    list.add(cb.like(emailField,'%'+user.getEmail()+'%'));
-                }
 
                 //性别
                 if(user.getSex()!=null){
                     list.add(cb.equal(sexField,user.getSex()));
                 }
-                //类型
-                if(user.getType()!=null){
-                    list.add(cb.equal(typeField,user.getType()));
+
+                //补充示例 between查询
+                list.add(cb.between(createTimeField, 起始时间, 结束时间);
+                
+                //补充示例 or查询
+                if(StrUtil.isNotBlank(搜索词)){
+                    Predicate p1 = cb.like(mobileField,'%'+搜索词+'%');
+                    Predicate p2 = cb.like(emailField,'%'+搜索词+'%');
+                    list.add(cb.or(p1, p2));
                 }
-                //状态
-                if(user.getStatus()!=null){
-                    list.add(cb.equal(statusField,user.getStatus()));
-                }
+
+                //补充示例 in查询
+                List<String> ids = new ArrayList();
+                list.add(departmentIdField.in(ids));
 
                 Predicate[] arr = new Predicate[list.size()];
                 cq.where(list.toArray(arr));
@@ -119,6 +120,16 @@ public class UserController extends XbootBaseController<User, String> {
     @Override
     public UserService getService() {
         return userService;
+    }
+
+    @RequestMapping(value = "/getByCondition", method = RequestMethod.GET)
+    @ApiOperation(value = "多条件分页获取用户列表")
+    public Result<Page<User>> getByCondition(@ModelAttribute User user,
+                                             @ModelAttribute SearchVo searchVo,
+                                             @ModelAttribute PageVo pageVo){
+    
+        Page<User> page = userService.findByCondition(user, searchVo, PageUtil.initPage(pageVo));
+        return new ResultUtil<Page<User>>().setData(page);
     }
 }
 ```
