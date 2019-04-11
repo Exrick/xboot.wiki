@@ -54,3 +54,5 @@ precision属性和scale属性表示精度，当字段类型为double时，precis
 ```
 ## 新增Mybatis-Plus后端代码生成器
 - 找到 `cn.exrick.xboot.generator.XbootMPGenerator`工具类，使用步骤同上，可自动生成相应mapper.xml空白文件至`resources/mapper`中
+
+<img src="https://i.loli.net/2019/04/11/5caf233d0ad6b.png" width="600px"/>
