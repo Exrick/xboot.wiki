@@ -1,5 +1,5 @@
 ## JPA增删改查示例
-### DAO层
+- DAO层
 ```java
 public interface UserDao extends XbootBaseDao<User,String> {
         
@@ -16,7 +16,7 @@ public interface UserDao extends XbootBaseDao<User,String> {
 
 更多JPA示例详见 [Spring Data JPA官网文档](https://docs.spring.io/spring-data/jpa/docs/2.0.6.RELEASE/reference/html/#jpa.query-methods.query-creation)
 
-### Service层
+- Service层
 ```java
 public interface UserService extends XbootBaseService<User,String> {
          
@@ -36,7 +36,7 @@ public interface UserService extends XbootBaseService<User,String> {
 }
 ```
 
-### ServiceImpl层：
+- ServiceImpl层：
 ```java
 @Service
 @Transactional
@@ -109,7 +109,7 @@ public class UserServiceImpl implements UserService {
     }
 }
 ```
-### Controller层：
+- Controller层：
 ```java
 @RestController
 @RequestMapping("/user")
