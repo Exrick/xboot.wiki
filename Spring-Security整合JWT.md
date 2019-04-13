@@ -58,6 +58,8 @@ HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
 @EnableGlobalMethodSecurity(prePostEnabled=true)
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
+    ...
+
     @Autowired
     private AuthenticationSuccessHandler successHandler;
 
