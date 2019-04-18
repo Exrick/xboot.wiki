@@ -180,7 +180,6 @@ public class MySecurityMetadataSource implements FilterInvocationSecurityMetadat
 ```
 - 每次编辑权限信息后刷新内存中的系统权限信息
 ``` java
-~~~
 @Autowired
 private MySecurityMetadataSource mySecurityMetadataSource;
 
