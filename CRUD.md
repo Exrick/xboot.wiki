@@ -1,6 +1,9 @@
+## JPA与Mybatis-Plus随意切换（不用配置，可同时使用）
+> 由于单表设计，批量删除默认使用循环单条删除设计，目的为了方便以后手动删除关联数据
 ## JPA增删改查示例
 - DAO层
-```java
+
+~~~java
 public interface UserDao extends XbootBaseDao<User,String> {
         
     /**
@@ -11,13 +14,15 @@ public interface UserDao extends XbootBaseDao<User,String> {
     */
     List<User> findByUsernameAndStatus(String username, Integer status);
 }
-```
+~~~
+
 = "select * from t_user where username = username and status = status"
 
-更多JPA示例详见 [Spring Data JPA官网文档](https://docs.spring.io/spring-data/jpa/docs/2.0.6.RELEASE/reference/html/#jpa.query-methods.query-creation)
+更多JPA示例详见[Spring Data JPA官网文档](https://docs.spring.io/spring-data/jpa/docs/2.0.6.RELEASE/reference/html/#jpa.query-methods.query-creation)
 
 - Service层
-```java
+
+~~~java
 public interface UserService extends XbootBaseService<User,String> {
          
     /**
@@ -34,10 +39,11 @@ public interface UserService extends XbootBaseService<User,String> {
     */
     Page<User> findByCondition(User user, Pageable pageable);
 }
-```
+~~~
 
 - ServiceImpl层：
-```java
+
+~~~java
 @Service
 @Transactional
 public class UserServiceImpl implements UserService {
@@ -108,9 +114,10 @@ public class UserServiceImpl implements UserService {
         }, pageable);
     }
 }
-```
+~~~
 - Controller层：
-```java
+
+~~~java
 @RestController
 @RequestMapping("/user")
 public class UserController extends XbootBaseController<User, String> {
@@ -133,8 +140,10 @@ public class UserController extends XbootBaseController<User, String> {
         return new ResultUtil<Page<User>>().setData(page);
     }
 }
-```
+~~~
+ - [官方Github示例](https://github.com/spring-projects/spring-data-examples/tree/master/jpa)
 ## Mybaiti-Plus增删改查示例
+> 已更新至3.x版本
 - DAO层
 ~~~java
 public interface UserMapper extends BaseMapper<User> {
@@ -171,36 +180,44 @@ public class UserController {
     @ApiOperation(value = "分页获取")
     public Result<Page<User>> getByPage(@ModelAttribute PageVo page){
 
-        Page<User> data = iStudentService.selectPage(PageUtil.initMpPage(page));
+        Page<User> data = iStudentService.page(PageUtil.initMpPage(page));
         return new ResultUtil<Page<User>>().setData(data);
     }
 
     @RequestMapping(value = "/getByCondition", method = RequestMethod.GET)
     @ApiOperation(value = "多条件分页获取")
-    public Result<User> save(@ModelAttribute User user){
-    
-        EntityWrapper<User> ew = new EntityWrapper<User>();
-        ew.where("username={0}", "'Exrick'").and("id=1")
-                .orNew("status={0}", "0").or("status=1")
-                .notLike("user_nickname", "notvalue")
-                .andNew("type=0").like("hhh", "ddd")
-                .andNew("password=123456").isNotNull("n1,n2").isNull("n3")
-                .groupBy("x1").groupBy("x2,x3")
-                .having("x1=11").having("x3=433")
-                .orderBy("dd").orderBy("d1,d2");
-        Page<User> data = iUserService.selectPage(PageUtil.initMpPage(page), ew);
-        return new ResultUtil<User>().setData(e);
+    public Result<IPage<User>> save(@ModelAttribute User user,
+                                    @ModelAttribute PageVo page){
+
+        QueryWrapper<User> qw = new QueryWrapper<User>();
+        qw.eq("name", "'王'").ne("name", "王")
+                .gt("age", 18).ge("age", 18)
+                .lt("age", 18).le("age", 18)
+                .between("age", 18, 30).notBetween("age", 18, 30)
+                .like("name", "王").notLike("name", "王")
+                .isNotNull("name")
+                .in("age",1,2,3).notIn("age",1,2,3)
+                .inSql("id", "select id from table where id < 3")
+                .groupBy("id", "name")
+                .orderByAsc("id", "name").orderByDesc("id", "name")
+                .orderBy(true, true, "id", "name")
+                .having("sum(age) > {0}", 11)
+                .or().eq("name","老王");
+        IPage<User> data = iUserService.page(PageUtil.initMpPage(page), qw);
+        return new ResultUtil<IPage<User>>().setData(data);
     }
 
     // 补充常用增删改查方法示例
     // 单条
-    User user = iUserService.selectById(id);
+    User user = iUserService.getById(id);
     // 所有
-    List<User> list = iUserService.selectList(new EntityWrapper<>());
+    List<User> list = iUserService.list();
     // 编辑或保存
-    iUserService.insertOrUpdate(student))
+    iUserService.saveOrUpdate(student))
     // 通过id删除
-    iUserService.deleteById(id);
-    其他自行查看接口方法以及官方文档...
+    iUserService.removeById(id);
+    其他自行查看接口方法以及官方文档
 }
 ~~~
+- 接口官方文档 [https://mp.baomidou.com/guide/crud-interface.html#mapper-crud-%E6%8E%A5%E5%8F%A3](https://mp.baomidou.com/guide/crud-interface.html#mapper-crud-%E6%8E%A5%E5%8F%A3)
+- 条件构造官方文档 [https://mp.baomidou.com/guide/wrapper.html](https://mp.baomidou.com/guide/wrapper.html)
