@@ -1,8 +1,7 @@
 # 安装
 - [官方文档](https://docs.docker.com/)
-### Linux下安装(CentOS 7.x)
-- `yum install -y docker`
-- 查看版本 `docker --version`
+- 推荐阅读 https://github.com/yeasy/docker_practice
+> 官方文档等其他资料安装教程都已非常详细，此处仅说明Windows下安装的坑！
 ### Windows下安装
 - [官方说明](https://docs.docker.com/docker-for-windows/install/)
 - 安装条件
@@ -27,11 +26,7 @@
     ![QQ截图20180908105023.png](https://i.loli.net/2018/09/08/5b9339015364f.png)
 
     - Toolbox版本安装后启动需下载镜像，请保持网络通畅，等待下载完毕后将启动成功
-### mac系统安装见官方文档或百度
 ### 基本启用
-- 启动docker `service docker start`
-- 重启 `service docker restart`
-- 关闭 `service docker stop`
 # 常用命令
 - 学会常用help命令或查看 [官方文档说明](https://docs.docker.com/reference/)
 ```bash
