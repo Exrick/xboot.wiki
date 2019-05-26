@@ -1,7 +1,21 @@
 > 集成Activiti 5.22，考虑到文档资料较多未选用新版本（模型设计器改动较大）或Flowable
 
 `集成的工作流编辑器在后台静态资源中，记得在系统配置中设置访问域名，开发时直接填后台请求地址前缀 http://localhost:8888 即可`
+## 几大常用接口
+1.  RepositoryService：提供一系列管理流程部署和流程定义的API
+2.  RuntimeService：在流程运行时对流程实例进行管理与控制
+3.  TaskService：对流程任务进行管理，例如任务提醒、任务完成和创建任务等
+4.  IdentityService：提供对流程角色数据进行管理的API，这些角色数据包括用户组、用户及它们之间的关系
+6.  HistoryService：对流程的历史数据进行操作，包括查询、删除这些历史数据
+## 25张表
 
+<img src="https://i.loli.net/2019/04/13/5cb1b58041fc1.png" width="300px"/>
+
+1、act_ge_   通用数据表，ge是general的缩写
+2、act_hi_   历史数据表，hi是history的缩写，对应HistoryService接口
+3、act_id_   身份数据表，id是identity的缩写，对应IdentityService接口
+4、act_re_   流程存储表，re是repository的缩写，对应RepositoryService接口，存储流程部署和流程定义等静态数据
+5、act_ru_   运行时数据表，ru是runtime的缩写，对应RuntimeService接口和TaskService接口，存储流程实例和用户任务等动态数  
 ## XBoot扩展基本开发指南
 - 通用流程状态表`t_act_bussiness`，其中`table_id`字段存储关联的表单ID
 - 后台仅需开发相应表单增删改接口，存储至单张表中，如`t_leave`，唯一需注意的地方为新增接口（添加新数据时）需关联业务`act_buniess`表，向其添加流程和表ID等信息，参考`LeaveController`
@@ -66,23 +80,8 @@ public class MyListener implements ExecutionListener {
     }
 }
 ```
-## 几大常用接口
-1.  RepositoryService：提供一系列管理流程部署和流程定义的API
-2.  RuntimeService：在流程运行时对流程实例进行管理与控制
-3.  TaskService：对流程任务进行管理，例如任务提醒、任务完成和创建任务等
-4.  IdentityService：提供对流程角色数据进行管理的API，这些角色数据包括用户组、用户及它们之间的关系
-6.  HistoryService：对流程的历史数据进行操作，包括查询、删除这些历史数据
-## 25张表
-
-<img src="https://i.loli.net/2019/04/13/5cb1b58041fc1.png" width="300px"/>
-
-1、act_ge_   通用数据表，ge是general的缩写
-2、act_hi_   历史数据表，hi是history的缩写，对应HistoryService接口
-3、act_id_   身份数据表，id是identity的缩写，对应IdentityService接口
-4、act_re_   流程存储表，re是repository的缩写，对应RepositoryService接口，存储流程部署和流程定义等静态数据
-5、act_ru_   运行时数据表，ru是runtime的缩写，对应RuntimeService接口和TaskService接口，存储流程实例和用户任务等动态数  
 ## 使用发起流程组件示例  
-- 前端vue示例，注意各状态下仅能显示的各操作按钮
+- 前端vue示例，注意各状态下仅能显示的各操作按钮，一旦产生审批历史数据则不得删除该流程，避免查看历史数据关联出错
 ``` vue
 <template>
     <process-start
@@ -119,15 +118,18 @@ export default {
           render: (h, params) => {
             let text = '未知',
               color = ''
-            if (params.row.status === 0) {
+            if (params.row.status == 0) {
               text = '草稿'
               color = 'default'
-            } else if (params.row.status === 1) {
+            } else if (params.row.status == 1) {
               text = '处理中'
               color = 'orange'
-            } else if (params.row.status === 2) {
+            } else if (params.row.status == 2) {
               text = '已结束'
               color = 'blue'
+            } else if (params.row.status == 3) {
+              text = '已撤回'
+              color = 'magenta'
             }
             return h('div', [
               h(
@@ -184,7 +186,8 @@ export default {
           fixed: 'right',
           width: 260,
           render: (h, params) => {
-            let result = params.row.result
+            let result = params.row.result;
+            let status = params.row.status;
             if (result == 0) {
               return h('div', [
                 h(
@@ -300,7 +303,7 @@ export default {
                 ),
               ])
             }
-            if (result === 3) {
+            if ((status  ==  2  &&  result  ==  3) || status  ==  3) {
               return h('div', [
                 h(
                   'Button',
