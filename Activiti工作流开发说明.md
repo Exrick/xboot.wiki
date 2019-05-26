@@ -51,6 +51,7 @@ actBusiness.getParams().put("duration", 36);
 
 // 或者完成任务节点时加入变量
 Map<String, Object> params = new HashMap<>(16);
+params.put("duration", 36);
 taskService.complete(id, params);
 ```
 ### 绑定监听器示例
