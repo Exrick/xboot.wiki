@@ -1,6 +1,6 @@
-> 本文标题大多为宣传噱头，前提为可以启动项目，数据库连接正常，未计算其他时间，请勿计较
+> 本文标题大多为宣传噱头，前提为已启动项目，数据库连接正常，未计算其他时间，请勿计较
 ## 使用后端代码生成器共需要两步（默认JPA代码生成）
-> 使用代码生成器可不运行项目，这里为启动项目后生成代码的演示
+> 使用代码生成器可不运行项目（自动生成表需要启动项目），这里为启动项目后生成代码的演示
 - 第一步：输入实体类名生成代码
     - 在 `cn.exrick.xboot.generator.XbootGenerator` 中输入你的实体类名后运行主函数即可，当然可修改其他配置信息（若各文件已存在，不会覆盖生成）
 
@@ -9,6 +9,8 @@
     - 运行后提示生成成功
 
     <img src="https://i.loli.net/2018/08/26/5b82771c72ecf.png" width="600px"/>
+
+    <img src="https://i.loli.net/2019/10/18/fuCQtUdv3xzAhZ6.png" width="600px"/>
 
     - 若生成错误可删除刚生成的代码
 
@@ -27,12 +29,25 @@
     
      <img src="https://i.loli.net/2018/08/26/5b827ba366252.png" width="600px"/>
 
-- 到此一个实体类的基本增删改接口就已经完成了，打开在线接口文档即可进行测试 http://localhost:8888/swagger-ui.html
+- 到此一个实体类的基本增删改接口就已经完成了，打开在线接口文档即可进行测试 http://localhost:8888/swagger-ui.html 
 
     ![QQ截图20180826180920.png](https://i.loli.net/2018/08/26/5b827cd30aa26.png)
 
-#### 完整版JPA工作流相关代码生成
-- 该字段设为true后将自动生成相关Activiti所需添加接口以及相关关联字段
+#### 树形结构相关代码生成
+- 该字段设为true后将自动生成树形结构相关所需添加接口以及字段
+``` java
+/**
+ * 是否生成树形结构相关接口
+ * 建议仅需修改
+ */
+private static final Boolean isTree = false;
+```
+- 可生成接口预览
+
+    ![](https://i.loli.net/2019/10/18/i5GoLDCqsAMQje7.png)
+
+#### JPA工作流相关代码生成（完整版）
+- 该字段设为true后将自动生成Activiti相关所需添加接口以及字段
 ``` java
 /**
  * 是否生成关联工作流相关接口
@@ -61,6 +76,5 @@ precision属性和scale属性表示精度，当字段类型为double时，precis
 ## 新增Mybatis-Plus后端代码生成器
 - 找到 `cn.exrick.xboot.generator.XbootMPGenerator`工具类，使用步骤同上，可自动生成相应mapper.xml空白文件至`resources/mapper`中
 <img src="https://i.loli.net/2019/04/11/5caf233d0ad6b.png" width="600px"/>
-
 - 可生成接口预览
 <img src="https://i.loli.net/2019/04/11/5caf5c87bd0c1.png" />
