@@ -251,7 +251,9 @@ public class UserController {
 <img src=https://i.loli.net/2020/05/04/7jJRvWe2HnpDqCQ.png width=700/>
 
 - 通过 [Google Trends](https://trends.google.com/trends/explore?q=mybatis)，可以发现过去12个月(From 2020.05)对于MyBatis的关注主要集中在中日韩
+
 <img src=https://i.loli.net/2020/05/04/FpXqDUWGavP5SJA.png width=700/>
+
 ### 国内流行Mybatis原因
 - 大厂带节奏，阿里一开始用 iBatis，大量的老系统基于 iBatis/MyBatis 的，培训机构跟风
 - 简单学习成本低，对于复杂性需求的灵活性高，国内绝大部分项目都是面向表结构编程的，分布式、流量和性能决定了需要经常进行优化
